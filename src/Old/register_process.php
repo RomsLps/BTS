@@ -15,6 +15,28 @@ if ($password !== $password_confirm) {
     exit;
 }
 
+// Verifier la robustesse du mot de passe
+if (strlen($password) < 8) {
+    header('Location: register.php?error=password_weak');
+    exit;
+}
+if (!preg_match('/[A-Z]/', $password)) {
+    header('Location: register.php?error=password_weak');
+    exit;
+}
+if (!preg_match('/[a-z]/', $password)) {
+    header('Location: register.php?error=password_weak');
+    exit;
+}
+if (!preg_match('/[0-9]/', $password)) {
+    header('Location: register.php?error=password_weak');
+    exit;
+}
+if (!preg_match('/[^a-zA-Z0-9]/', $password)) {
+    header('Location: register.php?error=password_weak');
+    exit;
+}
+
 try {
     // Connexion a la base de donnees
     require_once 'config.php';
